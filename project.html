@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bundle Selector</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .bundle-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  .bundle-option {
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .bundle-option.selected {
+    border-color: #16a34a;
+    background: #e8fbe8;
+    transform: scale(1.03);
+  }
+
+  .bundle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bundle-header strong {
+    font-size: 15px;
+  }
+
+  .details {
+    margin-top: 10px;
+    display: none;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+
+  .bundle-option.selected .details {
+    display: block;
+    opacity: 1;
+  }
+
+  .pair-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  select {
+    padding: 5px;
+    flex: 1;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    width: 100%;
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  button:hover {
+    background: #15803d;
+  }
+
+  .total {
+    text-align: right;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bundle-container">
+  <h3>Bundle & Save</h3>
+
+  <!-- 1 Pair -->
+  <div class="bundle-option" data-price="195">
+    <div class="bundle-header">
+      <span>1 Pair</span>
+      <strong>DKK 195.00</strong>
+    </div>
+    <small>50% OFF</small>
+    <div class="details">
+      <div class="pair-row">
+        <select>
+          <option>S</option><option>M</option><option>L</option>
+        </select>
+        <select>
+          <option>Red</option><option>Blue</option><option>Black</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 Pair -->
+  <div class="bundle-option" data-price="345">
+    <div class="bundle-header">
+      <span>2 Pair</span>
+      <strong>DKK 345.00</strong>
+    </div>
+    <small>40% OFF (Most Popular)</small>
+    <div class="details">
+      <div class="pair-row">
+        <select>
+          <option>S</option><option>M</option><option>L</option>
+        </select>
+        <select>
+          <option>Red</option><option>Blue</option><option>Black</option>
+        </select>
+      </div>
+      <div class="pair-row">
+        <select>
+          <option>S</option><option>M</option><option>L</option>
+        </select>
+        <select>
+          <option>Red</option><option>Blue</option><option>Black</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Pair -->
+  <div class="bundle-option" data-price="528">
+    <div class="bundle-header">
+      <span>3 Pair</span>
+      <strong>DKK 528.00</strong>
+    </div>
+    <small>60% OFF</small>
+    <div class="details">
+      <div class="pair-row">
+        <select>
+          <option>S</option><option>M</option><option>L</option>
+        </select>
+        <select>
+          <option>Red</option><option>Blue</option><option>Black</option>
+        </select>
+      </div>
+      <div class="pair-row">
+        <select>
+          <option>S</option><option>M</option><option>L</option>
+        </select>
+        <select>
+          <option>Red</option><option>Blue</option><option>Black</option>
+        </select>
+      </div>
+      <div class="pair-row">
+        <select>
+          <option>S</option><option>M</option><option>L</option>
+        </select>
+        <select>
+          <option>Red</option><option>Blue</option><option>Black</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="total">Total: DKK <span id="totalPrice">0</span></div>
+  <button id="addToCart">+ Add to Cart</button>
+</div>
+
+<script>
+  const options = document.querySelectorAll('.bundle-option');
+  const totalPrice = document.getElementById('totalPrice');
+
+  options.forEach(option => {
+    option.addEventListener('click', () => {
+      options.forEach(o => o.classList.remove('selected'));
+      option.classList.add('selected');
+      totalPrice.textContent = option.getAttribute('data-price');
+    });
+  });
+</script>
+
+</body>
+</html>
